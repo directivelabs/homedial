@@ -4,6 +4,7 @@ Copyright 2026 Directive Labs, LLC
 Licensed under the Apache License, Version 2.0.
 The Directive Labs and Homedial names and logos are trademarks of Directive Labs, LLC
 and are not licensed (Apache License 2.0, section 6).
+Exception: the files in brand/ (the Homedial icon and the Dial character) are not licensed under the Apache License 2.0. See brand/LICENSE.
 Homedial is not a safety device. Read "Home safety" in the Directive Labs Terms before you turn on
 thermostat control: https://directivelabs.app/terms#homedial
 Questions: support@directivelabs.app

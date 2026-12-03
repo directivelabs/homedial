@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 (2026-12-03)
+
+- **Homedial:** uses Home Assistant's new temperature names on Home Assistant 2026.11 and later, so the
+  "deprecated temperature_unit" warning is gone and Homedial keeps working after Home Assistant 2027.11.
+  Older Home Assistant versions (2026.2 and later) work as before. No change to how Homedial controls the thermostat.
+- **New icon:** Dial, the Homedial helper, now shows in Home Assistant once Homedial is installed. The icon files
+  in `brand/` are not covered by the Apache License 2.0 (see `brand/LICENSE` and NOTICE).
+- README: a shorter first screen, and the protected-room line now says it works while cooling, as long as Home
+  Assistant and your sensors are working.
+- Extras and Homedial Backdrop: no changes; the version number moves to 1.0.1 to match.
+
 ## 1.0.0 (2026-11-26)
 
 First public release: Homedial 1.0.0, extras 1.0.0 and Homedial Backdrop 1.0.0, free under the

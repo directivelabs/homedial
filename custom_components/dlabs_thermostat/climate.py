@@ -89,7 +89,46 @@ async def async_setup_entry(
     async_add_entities([DLabsThermostat(hass, entry)])
 
 
-class DLabsThermostat(ClimateEntity, RestoreEntity):
+class LegacyTemperatures:
+    """Temperature names for Home Assistant before 2026.11."""
+
+    @property
+    def temperature_unit(self) -> str:
+        return self.hass.config.units.temperature_unit
+
+    @property
+    def current_temperature(self) -> float | None:
+        return self._control_temp
+
+    @property
+    def target_temperature(self) -> float | None:
+        return self._target
+
+
+class NativeTemperatures:
+    """Temperature names for Home Assistant 2026.11 and later. The old names log a warning there and stop
+    working in 2027.11. Homedial already works in Home Assistant's own unit, so nothing is converted."""
+
+    @property
+    def native_temperature_unit(self) -> str:
+        return self.hass.config.units.temperature_unit
+
+    @property
+    def native_current_temperature(self) -> float | None:
+        return self._control_temp
+
+    @property
+    def native_target_temperature(self) -> float | None:
+        return self._target
+
+
+def temperature_api(has_native: bool) -> type:
+    """One set of names only, never both."""
+    return NativeTemperatures if has_native else LegacyTemperatures
+
+
+class DLabsThermostat(temperature_api(hasattr(ClimateEntity, "native_temperature_unit")), ClimateEntity,
+                      RestoreEntity):
     """A setpoint commander, not a regulator."""
 
     _attr_has_entity_name = True
@@ -136,11 +175,7 @@ class DLabsThermostat(ClimateEntity, RestoreEntity):
         # One evaluation at a time, or simultaneous source changes can issue duplicate writes.
         self._lock = asyncio.Lock()
 
-    # -- what we show -------------------------------------------------------
-    @property
-    def temperature_unit(self) -> str:
-        return self.hass.config.units.temperature_unit
-
+    # -- what we show (temperature names: LegacyTemperatures / NativeTemperatures) --
     def _resolution(self) -> float:
         """The step we command in: the configured resolution, or the real thermostat's own
         step when that is coarser. Asking a whole-degree thermostat for 72.5 gets it rounded
@@ -754,15 +789,7 @@ class DLabsThermostat(ClimateEntity, RestoreEntity):
             return self._publish([f"backing off - {what} to {commanded:.2f} to stop {stop}"] + reasons)
         self._publish([f"wrote {commanded:.2f}"] + reasons)
 
-    # -- climate interface -------------------------------------------------
-    @property
-    def current_temperature(self) -> float | None:
-        return self._control_temp
-
-    @property
-    def target_temperature(self) -> float | None:
-        return self._target
-
+    # -- climate interface (current and target temperature come from the temperature names above) --
     @property
     def hvac_action(self) -> HVACAction | None:
         under = self._under()

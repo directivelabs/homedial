@@ -1,6 +1,6 @@
 # Install, set up and remove Homedial
 
-Homedial 1.0.0, extras 1.0.0, Homedial Backdrop 1.0.0. Read "Home safety" in the
+Homedial 1.0.1, extras 1.0.1, Homedial Backdrop 1.0.1. Read "Home safety" in the
 [README](README.md) first.
 
 ## What you need
@@ -85,7 +85,7 @@ Everything is on Settings → Devices & services → **Homedial**.
        homeassistant:
          packages: !include_dir_named packages
 
-2. Download `homedial-extras-1.0.0.zip` from this repository's Releases page (or take
+2. Download `homedial-extras-1.0.1.zip` from this repository's Releases page (or take
    `extras/dlabs_thermostat_extras.yaml` from the repository).
 3. Create `config/packages/` if it doesn't exist, copy `dlabs_thermostat_extras.yaml` into it, and
    restart Home Assistant.
@@ -114,7 +114,7 @@ With more than one Homedial, Auto and the fan timers use the first one in A–Z 
 
 ## 6. Homedial Backdrop dashboards (optional)
 
-Download `homedial-backdrop-1.0.0.zip` from the Releases page and follow [core/README.md](core/README.md).
+Download `homedial-backdrop-1.0.1.zip` from the Releases page and follow [core/README.md](core/README.md).
 
 ## Report a problem
 

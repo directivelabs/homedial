@@ -1,4 +1,4 @@
-# Homedial extras (package 1.0.0): AUTO heat/cool, blower (fan) timers, and safety alerts.
+# Homedial extras (package 1.0.1): AUTO heat/cool, blower (fan) timers, and safety alerts.
 # Put this file in config/packages/ (packages must be enabled), then restart Home Assistant.
 # It finds your Homedial by itself; nothing to edit.
 # ONE THERMOSTAT: Auto and the fan timers work with one Homedial. If you have more than one,

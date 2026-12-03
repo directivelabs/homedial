@@ -1,13 +1,15 @@
 # Homedial
 
-Free, open-source add-ons for Home Assistant from Directive Labs, LLC. Version 1.0.0.
+<img src="brand/icon@2x.png" alt="" width="96" height="96">
 
-- **Homedial** puts a careful controller with built-in guards in front of the thermostat you
-  already have. It blends several rooms into one temperature, can keep one room from getting too cold, and
-  says what it is doing in plain words.
-- **Extras (optional)** add Auto heat/cool, fan timers and an on-screen safety alert.
-- **Homedial Backdrop (optional)** gives your dashboards one shared look you can change from a dropdown,
-  including four calm Directive Labs themes: Navy (the default), Light, Dark and Calm.
+**A careful controller for the thermostat you already have.** Free and open source, for Home Assistant, from Directive Labs, LLC. Version 1.0.1.
+
+- **Blends rooms.** Several room sensors become one temperature, and a sensor that stops reporting is left out.
+- **Can keep one room from getting too cold** while cooling, as long as Home Assistant and your sensors are working, even when the thermostat can't see that room.
+- **Explains itself.** It says what it is doing and why, in plain words.
+- **Homedial Backdrop (optional)** gives your dashboards one shared look, with four calm themes.
+
+**Homedial is not a safety device.** Read "Home safety" below and in the Directive Labs Terms before you turn on thermostat control.
 
 ## Home safety
 
@@ -26,8 +28,8 @@ thermostat control: https://directivelabs.app/terms#homedial
 
 - **Blends rooms.** Several room sensors become one control temperature (weighted if you like). A
   sensor that stops reporting is left out, never counted as zero.
-- **Protects one room.** In Cool, Homedial works to keep a protected room above a floor you set, while
-  Home Assistant and your sensors are working, even when the thermostat can't see that room.
+- **Protects one room.** Can keep one room from getting too cold while cooling, as long as Home
+  Assistant and your sensors are working, even when the thermostat can't see that room.
 - **Safety guards.** If any room reaches the freeze limit while cooling, or the overheat limit while
   heating, Homedial backs the thermostat off until cooling or heating stops. A thermostat in Auto
   (heat/cool) is turned off instead, when "Control the thermostat's mode" is on, because that is the
@@ -77,5 +79,6 @@ connection for it sends Homedial's changes to the maker. Privacy policy: https:/
 ## License
 
 Homedial is free under the Apache License 2.0. The Directive Labs and Homedial names and logos aren't
-licensed. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Home Assistant and HACS belong to their owners; Homedial isn't affiliated with or endorsed
+licensed, and the files in brand/ (the Homedial icon and the Dial character) aren't covered by the Apache
+License. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Home Assistant and HACS belong to their owners; Homedial isn't affiliated with or endorsed
 by them.
